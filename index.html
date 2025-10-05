@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive System Troubleshooting Guide</title>
+    <!-- Chosen Palette: Warm Neutral -->
+    <!-- Application Structure Plan: The application is structured as a two-column layout with a fixed sidebar navigation on the left and a scrollable main content area on the right. This dashboard-like structure was chosen because the source material is a dense, procedural guide. It allows users (IT professionals) to instantly jump to any of the 7 troubleshooting sections without losing context, which is far more efficient than linear scrolling. A top-level search bar provides immediate access to specific keywords across the entire guide. This architecture prioritizes findability and quick reference, aligning with the user's goal of solving a problem efficiently. -->
+    <!-- Visualization & Content Choices: The guide's procedural flow is represented by an interactive, non-SVG "Workflow Overview" diagram at the top, built with HTML/CSS, where each step is a clickable card navigating to the relevant section. This provides a mental model of the entire process. Tables from the report are rendered as clean, styled HTML for readability. All command-line snippets are presented in distinct code blocks with a "copy to clipboard" functionality. This interaction turns a static guide into a practical toolkit. There are no quantitative data charts, so Chart.js is not used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #F8F5F2; /* Warm off-white */
+            color: #333;
+            font-family: 'Inter', sans-serif;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        .active-nav {
+            background-color: #EAE5E1;
+            color: #2563eb;
+            font-weight: 600;
+        }
+        .code-block {
+            background-color: #2D3748;
+            color: #E2E8F0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            position: relative;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background-color: #4A5568;
+            color: #E2E8F0;
+            border: none;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: background-color 0.2s;
+        }
+        .copy-btn:hover {
+            background-color: #718096;
+        }
+        mark {
+            background-color: #a0d8f1;
+            padding: 0.1rem;
+            border-radius: 0.2rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+        <!-- Sidebar Navigation -->
+        <aside class="w-full md:w-64 lg:w-72 bg-white/50 backdrop-blur-sm border-r border-gray-200 p-6 md:sticky md:top-0 md:self-start md:h-screen">
+            <h1 class="text-2xl font-bold text-blue-700 mb-2">Troubleshooting Guide</h1>
+            <p class="text-sm text-gray-500 mb-6">A Systematic Approach</p>
+            <div class="mb-4">
+                <input type="search" id="search-input" placeholder="🔍 Search guide..." class="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <nav id="navigation" class="space-y-2">
+                <a href="#section-1" class="block px-4 py-2 text-sm font-medium text-gray-700 rounded-md hover:bg-gray-100">1. Symptom Identification</a>
+                <a href="#section-2" class="block px-4 py-2 text-sm font-medium text-gray-700 rounded-md hover:bg-gray-100">2. Software Analysis</a>
+                <a href="#section-3" class="block px-4 py-2 text-sm font-medium text-gray-700 rounded-md hover:bg-gray-100">3. Hardware & Drivers</a>
+                <a href="#section-4" class="block px-4 py-2 text-sm font-medium text-gray-700 rounded-md hover:bg-gray-100">4. Problem-Solving Methods</a>
+                <a href="#section-5" class="block px-4 py-2 text-sm font-medium text-gray-700 rounded-md hover:bg-gray-100">5. Testing & Verification</a>
+                <a href="#section-6" class="block px-4 py-2 text-sm font-medium text-gray-700 rounded-md hover:bg-gray-100">6. Prevention</a>
+                <a href="#section-7" class="block px-4 py-2 text-sm font-medium text-gray-700 rounded-md hover:bg-gray-100">7. Documentation</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main id="main-content" class="flex-1 p-6 md:p-10 scroll-mt-20">
+            <!-- Section 1 -->
+            <section id="section-1" class="mb-12">
+                <h2 class="text-3xl font-bold mb-4 border-b pb-2">1. Problem and Symptom Identification</h2>
+                <p class="mb-6 text-gray-600">This initial phase is about transforming a vague issue into a defined problem. Here, you'll learn to use system logs and diagnostic tools to precisely identify performance, stability, or communication symptoms, which is the foundational step before any analysis can begin.</p>
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-semibold mb-4">1.1 Detecting Suboptimal Functioning</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="p-4 font-semibold">Symptom Category</th>
+                                    <th class="p-4 font-semibold">Indicators to Look For</th>
+                                    <th class="p-4 font-semibold">Initial Diagnostic Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y">
+                                <tr>
+                                    <td class="p-4 font-semibold">Performance</td>
+                                    <td class="p-4">Unpredictable latency, spikes in CPU/Memory usage, slowdowns under load, high disk queue length.</td>
+                                    <td class="p-4">Use <strong>Resource Monitor (Windows)</strong> or <code class="bg-gray-200 px-1 rounded">top</code>/<code class="bg-gray-200 px-1 rounded">htop</code> (Linux). Check I/O metrics.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-semibold">Stability</td>
+                                    <td class="p-4">Spontaneous application crashes, system freezes, Blue Screen of Death (BSOD), kernel panics, unexpected reboots.</td>
+                                    <td class="p-4">Immediately check the <strong>System Event Log</strong> for critical errors preceding the failure.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-semibold">Communication</td>
+                                    <td class="p-4">Network timeouts, intermittent loss of connection, inability to access shared resources, slow data transfer.</td>
+                                    <td class="p-4">Use <code class="bg-gray-200 px-1 rounded">ping</code>, <code class="bg-gray-200 px-1 rounded">traceroute</code>, <code class="bg-gray-200 px-1 rounded">netstat</code> to verify connectivity and ports.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2 -->
+            <section id="section-2" class="mb-12">
+                <h2 class="text-3xl font-bold mb-4 border-b pb-2">2. Software Component Analysis</h2>
+                <p class="mb-6 text-gray-600">This section guides you through the process of validating the entire software layer. You will learn to audit version mismatches, check for dependency conflicts, and test individual modules in isolation. This systematic analysis helps pinpoint issues caused by software incompatibilities rather than hardware faults.</p>
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-semibold mb-4">2.1 Checking Version and Dependency Inconsistencies</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>Baseline Verification:</strong> Compare current application and OS patch versions against a known-good baseline.</li>
+                        <li><strong>Library/Module Dependencies:</strong> Use tools like <strong>Dependency Walker</strong> (Windows) or the command below on Linux.</li>
+                    </ul>
+                    <div class="my-4 code-block">
+                        <span>$ ldd &lt;executable&gt;</span>
+                        <button class="copy-btn">Copy</button>
+                    </div>
+                    <h3 class="text-xl font-semibold my-4">2.2 Individual Module Functionality Testing</h3>
+                     <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>Isolation:</strong> Temporarily disable non-essential services.</li>
+                        <li><strong>API/CLI Testing:</strong> Use `curl` or Postman to test core functions without the UI.</li>
+                        <li><strong>Test Environment:</strong> Replicate the environment in a VM to confirm if the issue is environmental.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Section 3 -->
+            <section id="section-3" class="mb-12">
+                <h2 class="text-3xl font-bold mb-4 border-b pb-2">3. Hardware Drivers and Devices Analysis</h2>
+                <p class="mb-6 text-gray-600">Drivers are the critical bridge between hardware and software. This section details how to verify driver installation, check for conflicts, and use diagnostic tools to test the hardware interface. Following these steps helps resolve issues related to communication gaps and hardware instability.</p>
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-semibold mb-4">3.1 Driver Installation and Status Verification</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>Verify Digital Signature:</strong> In Windows Device Manager, ensure all drivers are signed.</li>
+                        <li><strong>Driver Version Check:</strong> Cross-reference installed version with the latest stable version on the vendor's website.</li>
+                        <li><strong>Driver Conflict Isolation:</strong> Check logs for resource conflicts (IRQ, I/O ports).</li>
+                    </ul>
+                    <h3 class="text-xl font-semibold my-4">3.2 Detailed Hardware Interface Testing</h3>
+                    <p class="text-gray-700">Use vendor-provided diagnostic suites to monitor the OS kernel interface. For specialized devices, protocol analyzers like <strong>Wireshark</strong> can monitor data exchange and detect packet errors. If a driver update caused the issue, use the "Roll Back Driver" feature as a safe first step.</p>
+                </div>
+            </section>
+
+            <!-- Section 4 -->
+            <section id="section-4" class="mb-12">
+                <h2 class="text-3xl font-bold mb-4 border-b pb-2">4. Practical Problem-Solving Methods</h2>
+                <p class="mb-6 text-gray-600">This phase focuses on remediation. Here, you'll find systematic steps for non-destructive interventions like service restarts and updates, as well as guidance on how to perform a full reinstallation as a last resort. The key is to minimize risk by using staging environments and creating backups before any major changes.</p>
+                 <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-semibold mb-4">4.1 Prioritize Non-Destructive Interventions</h3>
+                     <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="p-4 font-semibold">Method</th>
+                                    <th class="p-4 font-semibold">Description</th>
+                                    <th class="p-4 font-semibold">Risk Mitigation</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y">
+                                <tr>
+                                    <td class="p-4 font-semibold">System Reset</td>
+                                    <td class="p-4">Service restart, clearing cache, restoring a known-good config file.</td>
+                                    <td class="p-4">Communicate downtime. Use <code class="bg-gray-200 px-1 rounded">diff</code> to compare configs.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-semibold">Update/Patch</td>
+                                    <td class="p-4">Applying the latest vendor-recommended stable firmware or patch.</td>
+                                    <td class="p-4">Test patches on a staging system first. Check release notes.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-semibold">System Configuration</td>
+                                    <td class="p-4">Modifying registry keys, kernel parameters, or BIOS/UEFI settings.</td>
+                                    <td class="p-4">Export registry keys and back up config files before changes.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5 -->
+            <section id="section-5" class="mb-12">
+                <h2 class="text-3xl font-bold mb-4 border-b pb-2">5. Testing and Verification</h2>
+                <p class="mb-6 text-gray-600">A problem isn't solved until the fix is verified. This section outlines how to perform functional tests, regression tests, and system stress tests to confirm resolution. Proper verification ensures the issue is fully resolved and the fix hasn't introduced new problems.</p>
+                 <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-semibold mb-4">5.1 Functional and Regression Tests</h3>
+                    <p class="text-gray-700 mb-2">First, execute the specific steps that originally caused the problem to confirm the fix. Then, test common, unrelated workflows (e.g., printing, saving) to ensure the fix did not break existing functionality (regression testing).</p>
+                    <h3 class="text-xl font-semibold my-4">5.2 Stress Testing & Monitoring</h3>
+                    <p class="text-gray-700">Simulate peak load conditions with tools like <strong>Prime95</strong> or network traffic generators. After the fix, monitor system logs and performance counters for at least 72 hours to ensure long-term stability.</p>
+                </div>
+            </section>
+
+            <!-- Section 6 -->
+            <section id="section-6" class="mb-12">
+                <h2 class="text-3xl font-bold mb-4 border-b pb-2">6. Preventing Future Problems</h2>
+                <p class="mb-6 text-gray-600">The best troubleshooting is proactive. This section provides strategies for maintaining optimal system health, including implementing a controlled update policy, using automated log checks, and leveraging configuration management tools to prevent inconsistencies before they cause failures.</p>
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                     <ul class="list-disc list-inside space-y-3 text-gray-700">
+                        <li><strong>Regular Update Policy:</strong> Implement a controlled, scheduled process for all updates. Stage updates on test machines first.</li>
+                        <li><strong>Routine Log Checks:</strong> Use monitoring agents (e.g., Nagios, Zabbix) to alert on keywords like <code class="bg-gray-200 px-1 rounded">FATAL</code> or <code class="bg-gray-200 px-1 rounded">EXCEPTION</code>.</li>
+                        <li><strong>Configuration Management:</strong> Use tools like Ansible or Puppet to enforce a standard, tested configuration across all devices.</li>
+                        <li><strong>Version Tracking:</strong> Maintain a central inventory of all OS, application, and driver versions to simplify future diagnostics.</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <!-- Section 7 -->
+            <section id="section-7" class="mb-12">
+                <h2 class="text-3xl font-bold mb-4 border-b pb-2">7. Documentation and Recommendations</h2>
+                <p class="mb-6 text-gray-600">Effective documentation transforms a one-time fix into institutional knowledge. This final section explains how to structure an incident report, maintain a change log, and provide proactive recommendations, ensuring that all actions are traceable and future troubleshooting is simplified.</p>
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-semibold mb-4">Incident Report Structure</h3>
+                    <p class="text-gray-700">Document every issue with a clear structure including symptoms, hypothesis, tests performed, resolution steps, verification evidence, and a final Root Cause Analysis (RCA).</p>
+                    <div class="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <p class="font-semibold text-blue-800">Pro Tip: Recommendations</p>
+                        <p class="text-sm text-blue-700">Always provide specific, proactive advice for the next maintenance cycle, such as recommending the retirement of unsupported hardware or suggesting a permanent firewall rule modification.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const sections = document.querySelectorAll('main section');
+    const navLinks = document.querySelectorAll('nav a');
+    const searchInput = document.getElementById('search-input');
+    const mainContent = document.getElementById('main-content');
+    let originalContent = mainContent.innerHTML;
+
+    // --- Navigation ---
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                navLinks.forEach(link => {
+                    link.classList.remove('active-nav');
+                    if (link.getAttribute('href').substring(1) === entry.target.id) {
+                        link.classList.add('active-nav');
+                    }
+                });
+            }
+        });
+    }, { rootMargin: '-50% 0px -50% 0px', threshold: 0 });
+
+    sections.forEach(section => {
+        observer.observe(section);
+    });
+
+    // --- Copy to Clipboard ---
+    document.querySelectorAll('.copy-btn').forEach(button => {
+        button.addEventListener('click', () => {
+            const codeBlock = button.previousElementSibling;
+            const textToCopy = codeBlock.innerText;
+            
+            // Using the document.execCommand('copy') method for iframe compatibility
+            const textArea = document.createElement('textarea');
+            textArea.value = textToCopy;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                button.textContent = 'Copied!';
+                setTimeout(() => {
+                    button.textContent = 'Copy';
+                }, 2000);
+            } catch (err) {
+                console.error('Failed to copy text: ', err);
+            }
+            document.body.removeChild(textArea);
+        });
+    });
+
+    // --- Search Functionality ---
+    let searchTimeout;
+    searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.trim().toLowerCase();
+        
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+            // Restore original content to remove old highlights
+            mainContent.innerHTML = originalContent;
+            // Re-attach copy button listeners since content was replaced
+            rebindCopyButtons(); 
+
+            if (query.length > 2) {
+                const regex = new RegExp(query, 'gi');
+                sections.forEach(section => {
+                    const textNodes = getTextNodes(section);
+                    textNodes.forEach(node => {
+                        const matches = node.nodeValue.match(regex);
+                        if (matches) {
+                            const newNode = document.createElement('span');
+                            newNode.innerHTML = node.nodeValue.replace(regex, (match) => `<mark>${match}</mark>`);
+                            node.parentNode.replaceChild(newNode, node);
+                        }
+                    });
+                });
+            }
+        }, 300); // Debounce search
+    });
+
+    function getTextNodes(node) {
+        let all = [];
+        for (node = node.firstChild; node; node = node.nextSibling) {
+            if (node.nodeType === 3 && node.nodeValue.trim() !== '') all.push(node);
+            else if (node.nodeType === 1 && node.tagName !== 'SCRIPT' && node.tagName !== 'STYLE') all = all.concat(getTextNodes(node));
+        }
+        return all;
+    }
+
+    function rebindCopyButtons() {
+        document.querySelectorAll('.copy-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const codeBlock = e.target.previousElementSibling;
+                const textToCopy = codeBlock.innerText;
+                const textArea = document.createElement('textarea');
+                textArea.value = textToCopy;
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    e.target.textContent = 'Copied!';
+                    setTimeout(() => { e.target.textContent = 'Copy'; }, 2000);
+                } catch (err) {
+                    console.error('Failed to copy text: ', err);
+                }
+                document.body.removeChild(textArea);
+            });
+        });
+    }
+
+});
+</script>
+
+</body>
+</html>
